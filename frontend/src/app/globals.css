@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #071018;
+  --bg-elevated: #0d1a24;
+  --bg-soft: #122433;
+  --ink: #e8f1f4;
+  --muted: #8aa0ad;
+  --line: rgba(232, 241, 244, 0.1);
+  --brand: #1ec8a5;
+  --brand-dim: #0f7a64;
+  --warn: #e8b84a;
+  --danger: #e85d5d;
+  --buy: #1ec8a5;
+  --negotiate: #e8b84a;
+  --skip: #e85d5d;
+  --glow: rgba(30, 200, 165, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-syne);
+  --font-mono: var(--font-jetbrains);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(30, 200, 165, 0.35);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-syne), var(--font-dm-sans), sans-serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.atmosphere {
+  background:
+    radial-gradient(ellipse 90% 60% at 10% -10%, rgba(30, 200, 165, 0.16), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 0%, rgba(56, 120, 180, 0.18), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(14, 90, 110, 0.2), transparent 60%),
+    linear-gradient(180deg, #071018 0%, #0a1520 40%, #071018 100%);
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(232, 241, 244, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 241, 244, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+.glass {
+  background: rgba(13, 26, 36, 0.72);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+
+.decision-buy {
+  color: var(--buy);
+  border-color: rgba(30, 200, 165, 0.4);
+  background: rgba(30, 200, 165, 0.1);
+}
+
+.decision-negotiate,
+.decision-wait {
+  color: var(--negotiate);
+  border-color: rgba(232, 184, 74, 0.4);
+  background: rgba(232, 184, 74, 0.1);
+}
+
+.decision-skip {
+  color: var(--danger);
+  border-color: rgba(232, 93, 93, 0.4);
+  background: rgba(232, 93, 93, 0.1);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  background: rgba(7, 16, 24, 0.7);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(30, 200, 165, 0.55);
+  box-shadow: 0 0 0 3px rgba(30, 200, 165, 0.12);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 200, 165, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(30, 200, 165, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 200, 165, 0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.7s ease both;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
